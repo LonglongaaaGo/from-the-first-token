@@ -38,7 +38,7 @@
 
 把序列错开一位，就得到训练样本。输入是 `hell`，目标是 `ello`。第一个位置看到 `h`，要预测 `e`；第二个位置可以用前缀 `he` 来预测 `l`。每个位置只用截至当前位置的前缀，这就是模型的**因果约束（causal constraint）**。
 
-每个输入 ID 选出一个向量。模型用这些向量给候选 token 打分，再用 softmax 把分数变成概率。训练时，用真实下一 token 的概率计算损失（loss）。损失衡量预测效果，损失的梯度（gradient）给出调整参数的方向。生成时，从模型输出中选一个 token，接到输入末尾，再做下一次预测。
+每个输入 ID 选出一个向量。模型用这些向量给候选 token 打分，再用 softmax 把分数变成概率。训练时，用真实下一 token 的概率计算损失（loss）。损失衡量预测效果，梯度（gradient）说明参数变化会怎样影响损失；最简单的做法是沿梯度的反方向调整参数，让损失变小。生成时，从模型输出中选一个 token，接到输入末尾，再做下一次预测。
 
 ## 你会搭建什么
 
@@ -63,7 +63,7 @@
 
 比较训练好的模型时，为同一次比较固定数据划分、分词器、目标计数方式和评分规则。保存代码版本、随机种子、训练预算和结果，方便重复运行。保留有解释价值的失败尝试，它们能帮助判断一次修改在什么条件下有效。
 
-[开始阅读：01.01 文字、Token 与训练窗口](#section-01-01)
+[开始阅读：01.01 文字、词元与下一个词元的训练窗口](#section-01-01)
 
 # 符号与约定
 
@@ -144,7 +144,7 @@ python3 exercises/01_01_text_to_tokens.py --check encode
 2. 用 `bytes(token_ids).decode("utf-8", errors="strict")` 解码完整的字节序列，返回字符串。
 3. 保留异常。单字节值越界应报 `ValueError`；不合法或不完整的 UTF-8 应报 `UnicodeDecodeError`。不能用 `errors="ignore"` 悄悄丢掉内容。
 
-完整文字经过 UTF-8 编码和解码后，满足 `decode(encode(text)) == text`。如果截取的 ID 从一个字符的字节序列中间开始，或者在中间结束，严格解码可能失败。显示生成文字时也会遇到这种情况。
+对于能用 UTF-8 编码的文字，完整编码再解码后满足 `decode(encode(text)) == text`。如果截取的 ID 从一个字符的字节序列中间开始，或者在中间结束，严格解码可能失败。显示生成文字时也会遇到这种情况。
 
 ```sh
 python3 exercises/01_01_text_to_tokens.py --check decode
@@ -208,11 +208,11 @@ python3 exercises/01_01_text_to_tokens.py --check example
 
 按列读位权：某一位为 1，就贡献该列的值；为 0，就贡献零。全零组合表示 0；图中的全一行表示 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255。把零也算上，共有 256 种不同的组合。
 
-它只限制单个原始字节。Token ID 是词表索引，第二章介绍的字节对编码（byte-pair encoding，BPE）可以继续分配 256、257 等 ID。如果学到 $k$ 条合并规则且没有特殊 token，本课连续编号的词表大小是 $256+k$，最大 ID 是 $255+k$。以后增加特殊 token，要另外计数。
+它只限制单个原始字节。Token ID 是词表索引，第二章介绍的字节对编码（byte-pair encoding，BPE）可以继续分配 256、257 等 ID。如果学到 $k$ 条合并规则且没有特殊 token，后面连续编号的 BPE 词表大小是 $256+k$，最大 ID 是 $255+k$。以后增加特殊 token，要另外计数。
 
 #### Unicode 和 UTF-8 是两种并列的编码格式吗？
 
-Unicode 为字符分配码点（code point）。UTF-8 把 Unicode 标量值（scalar value）表示为字节序列。标量值就是不在代理项范围内的码点，用 1 到 4 个字节表示。
+不是。Unicode 为字符分配码点（code point）。UTF-8 把 Unicode 标量值（scalar value）表示为字节序列。标量值就是不在代理项范围内的码点，用 1 到 4 个字节表示。
 
 例如 `"你"` 的码点是 `U+4F60`，UTF-8 字节值是 `[228, 189, 160]`：三个字节，共 24 个 bit，不是三个 bit。
 
@@ -227,7 +227,7 @@ list(b"a") -> [97]
 bytes([97]) -> b"a"
 ```
 
-对于名为 `text` 的非 ASCII 字符串，`text.encode("utf-8")` 得到它的字节表示。在本课分词器里，字节值恰好就是 token ID；BPE 后面会通过词表让一个 ID 对应一串字节。
+对于名为 `text` 的字符串，`text.encode("utf-8")` 得到它的字节表示，ASCII 和非 ASCII 字符都适用。在本课分词器里，字节值恰好就是 token ID；BPE 后面会通过词表让一个 ID 对应一串字节。
 
 Embedding 是另一步：ID 用来选择一行浮点向量。把字节拼接起来不会自动得到 Embedding；向量维度表示有几个分量，不表示数值上限是 256。
 
@@ -241,7 +241,7 @@ Embedding 是另一步：ID 用来选择一行浮点向量。把字节拼接起�
 
 #### 训练一次预测一个，还是一次预测五个？
 
-在每个训练位置，模型根据允许看到的词元预测下一个词元。长度为五的输入窗口提供五次这样的预测。训练输入已经给定，因此有因果约束的模型能在一次前向计算中得到所有位置的概率分布。
+在每个训练位置，模型根据允许看到的词元预测下一个词元。前面的 `"hello"` 有五个 token，错位后得到长度为四的输入窗口，提供四次预测；长度为五的输入窗口需要六个连续 token，提供五次预测。训练输入已经给定，因此有因果约束的模型能在一次前向计算中得到所有位置的概率分布。
 
 生成时通常选出一个新 token，把它加到序列后，再预测下一个。训练同时计算多个已知位置的目标，不等于同时生成五个未知的未来 token。本课先准备错位的训练标签，模型和损失还没有实现。
 
@@ -261,11 +261,11 @@ Lesson 01.01 checks passed.
 
 复习时解释：为什么 `"A🌍B"` 是六个字节 token？为什么目标错开一位？`"hello"` 第二个监督位置允许看到哪些输入？
 
-下一课是 [02.01：统计 BPE 相邻 pair](#section-02-01)。第二章以本课字节词表为起点，学习把常见字节序列合成更大的 token；先检查序列能否缩短，以及原字节能否完整还原。
+下一课是 [02.01：字节对编码与相邻词元对统计](#section-02-01)。第二章以本课字节词表为起点，学习把常见字节序列合成更大的 token；先检查序列能否缩短，以及原字节能否完整还原。
 
 ### 参考
 
-- [Python 字符串编码](https://docs.python.org/3.9/library/stdtypes.html#str.encode)与[字节解码](https://docs.python.org/3.9/library/stdtypes.html#bytes.decode)。
+- [Python 字符串编码](https://docs.python.org/3.11/library/stdtypes.html#str.encode)与[字节解码](https://docs.python.org/3.11/library/stdtypes.html#bytes.decode)。
 - [minbpe](https://github.com/karpathy/minbpe)：先实现自己的版本，再比较设计。
 
 - [Python Unicode HOWTO](https://docs.python.org/3/howto/unicode.html)：码点、编码与字节表示。
@@ -466,7 +466,7 @@ Lesson 02.02 checks passed.
 
 BPE 训练反复执行统计和合并。先统计相邻词元对，选出出现次数最多的一对，再给拼接后的字节分配新 ID。保存规则，替换可以合并的位置，然后在变短的序列上重新计数。本练习也允许合并只出现一次的词元对。
 
-先走完下面的小例子，再对照 02_03_bpe_train.py 动手。编号步骤会说明函数接口，并引导核心实现；初始化和检查驱动由配套文件提供。
+先走完下面的小例子，再对照 02_03_bpe_train.py 动手。编号步骤会说明函数接口，并引导核心实现；导入代码和检查驱动由配套文件提供，函数开头的初始化由你完成。
 
 ### 输入、状态与返回值
 
@@ -479,7 +479,7 @@ BPE 训练反复执行统计和合并。先统计相邻词元对，选出出现�
 | `merges` | `dict[tuple[int, int], int]` | 每个已学 pair 对应的新 ID。 |
 | `next_id` | `int` | 下一个要分配的 ID，从 256 开始。 |
 | `pair_counts` | 计数字典 | 当前 `ids` 中相邻 pair 的次数。 |
-| `max_account` | `int` | 实际代码使用这个名字保存最大出现次数。 |
+| `max_account` | `int` | 示例变量名，保存当前最大的出现次数；可以自行命名。 |
 | `candidates` | Pair 列表 | 出现次数并列最多的 pair。 |
 | `best_pair` | 两整数元组 | 按本课平局规则选出的 pair。 |
 | 返回值 | 三个对象组成的元组 | 按 `(ids, merges, vocab)` 顺序返回。 |
@@ -607,7 +607,7 @@ Lesson 02.03 checks passed.
 | `best_pair` | 两整数元组 | 已学替换 ID 最小的候选。 |
 | 返回值 | `Optional[tuple[int, int]]` | 一个 pair，或者没有规则可用时的 `None`。 |
 
-`None` 是调用者的停止信号，不是 token ID。函数没有 `max_count` 参数；上一课的 `max_account` 用于训练频率，而这里比较 `merges[pair]`。两个输入字典都保持不变。
+`None` 是调用者的停止信号，不是 token ID。函数没有 `max_count` 参数；上一课示例中的 `max_account` 用于训练频率，而这里比较 `merges[pair]`。两个输入字典都保持不变。
 
 ### 完整例子：顺序比频率优先
 
@@ -931,7 +931,7 @@ pack_tokenizer(merges: dict[tuple[int, int], int], vocab: dict[int, bytes]) -> d
 
 ### 阶段 A 的编号实现思路
 
-1. 遍历 `merges.items()`，用实际代码中的变量名 `item`。`item[0]` 是子 pair，`item[1]` 是替换 ID；`item[0][0]`、`item[0][1]` 是两个子 ID。把三整数记录追加到 `out_merges`。
+1. 先建立两个空列表 `out_merges` 和 `out_vocab`。遍历 `merges.items()`，把每一项命名为 `item`。`item[0]` 是子 pair，`item[1]` 是替换 ID；`item[0][0]`、`item[0][1]` 是两个子 ID。把三整数记录追加到 `out_merges`。
 2. 遍历 `vocab.items()`，用 `token_id`、`token_bytes`。把字节转成整数列表，构造包含 ID 和这个内层列表的两元素记录，追加到 `out_vocab`。
 3. 两个循环结束后，把列表赋给 `payload` 的对应字段，返回 `payload`。没有合并规则时，第一个列表为空，但仍保存全部 256 个基本条目。
 

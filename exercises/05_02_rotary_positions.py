@@ -99,7 +99,6 @@ def apply_rope(x: torch.Tensor, positions: torch.Tensor, base: float = 10000.) -
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement apply_rope for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

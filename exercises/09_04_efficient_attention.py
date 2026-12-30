@@ -37,7 +37,6 @@ def efficient_attention(q: torch.Tensor, k: torch.Tensor, values: torch.Tensor, 
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement efficient_attention for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

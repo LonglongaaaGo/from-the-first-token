@@ -38,7 +38,6 @@ def accumulated_step(model: nn.Module, batches: list[tuple], optimizer: torch.op
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement accumulated_step for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

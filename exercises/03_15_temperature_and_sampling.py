@@ -107,7 +107,6 @@ def temperature_probabilities(logits: torch.Tensor, temperature: float) -> torch
     # Preserve the input and graph; inference scope belongs to the caller.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement temperature_probabilities for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE A =====
 
 
@@ -125,7 +124,6 @@ def sample_token_id(probabilities: torch.Tensor, generator: torch.Generator) -> 
     # The supplied generator's stream advances; global RNG stays unchanged.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement sample_token_id for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE B =====
 
 

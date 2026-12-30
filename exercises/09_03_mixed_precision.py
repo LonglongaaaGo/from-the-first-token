@@ -38,7 +38,6 @@ def mixed_precision_step(model: nn.Module, x: torch.Tensor, y: torch.Tensor, opt
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement mixed_precision_step for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

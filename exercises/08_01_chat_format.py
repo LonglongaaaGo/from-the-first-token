@@ -93,7 +93,6 @@ def format_chat(messages: list[dict], merges: dict, role_ids: dict[str, int], eo
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement format_chat for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

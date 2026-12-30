@@ -71,8 +71,10 @@ def check_runtime(root):
             body = node.body
             if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
                 body = body[1:]
-            if len(body) == 1 and isinstance(body[0], ast.Raise):
-                error = body[0].exc
+            # Supplied setup may assign starting values before the learner's TODO.
+            supplied = all(isinstance(item, (ast.Assign, ast.AnnAssign)) for item in body[:-1])
+            if body and supplied and isinstance(body[-1], ast.Raise):
+                error = body[-1].exc
                 if isinstance(error, ast.Call) and isinstance(error.func, ast.Name) and error.func.id == 'NotImplementedError':
                     assigned += 1
         name = '_public_check_' + str(index)

@@ -66,7 +66,6 @@ def add_positions(x: torch.Tensor, position_table: torch.Tensor, offset: int = 0
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement add_positions for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

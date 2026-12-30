@@ -76,8 +76,10 @@ def encode_bpe(text: str, merges: dict[tuple[int, int], int]) -> list[int]:
     a two-token pair with its allocated ID. Original byte IDs are 0 through 255.
     New text can include any UTF-8 bytes covered by that base vocabulary.
     """
-    # ===== START LEARNER CODE =====
     # PROVIDED START: use the byte encoding operation from Lesson 01.
+    ids = list(text.encode("utf-8"))
+
+    # ===== START LEARNER CODE =====
     # STEP 1: Start a loop that repeats the count/select/replace process.
     # Hint: "while True:" repeats until a break statement is reached.
     # Put steps 2 through 5 inside this loop; step 6 belongs after the loop.
@@ -102,7 +104,6 @@ def encode_bpe(text: str, merges: dict[tuple[int, int], int]) -> list[int]:
     # finish the function before later learned rules can be applied.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement encode_bpe for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE =====
 
 

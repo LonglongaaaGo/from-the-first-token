@@ -109,7 +109,6 @@ def compute_batch_logits(
     # Probabilities and sampled IDs are not this function's returned value.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement compute_batch_logits for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE A =====
 
 
@@ -133,7 +132,6 @@ def batch_cross_entropy(logits: torch.Tensor, target_ids: torch.Tensor) -> torch
     # Example approximately 0.9076059644. Backward belongs to a later caller.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement batch_cross_entropy for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE B =====
 
 

@@ -79,7 +79,6 @@ def lookup_embeddings(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement lookup_embeddings for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 def check_lookup() -> None:

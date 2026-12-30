@@ -102,7 +102,6 @@ def language_metrics(nll_sum: float, tokens: int, utf8_bytes: int) -> dict:
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement language_metrics for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

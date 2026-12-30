@@ -99,7 +99,6 @@ def encode_documents(texts: list[str], merges: dict[tuple[int, int], int], eos_i
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement encode_documents for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

@@ -38,7 +38,6 @@ def paired_effect(baseline: list[float], variant: list[float], seed: int, bootst
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement paired_effect for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

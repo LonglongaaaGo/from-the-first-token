@@ -79,7 +79,6 @@ def fit_tiny(model: nn.Module, input_ids: torch.Tensor, target_ids: torch.Tensor
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement fit_tiny for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 

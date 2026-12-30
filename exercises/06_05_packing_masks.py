@@ -120,7 +120,6 @@ def pack_tokens(documents: list[list[int]], context_length: int, pad_id: int) ->
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement pack_tokens for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 

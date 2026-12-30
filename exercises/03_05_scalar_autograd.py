@@ -114,7 +114,6 @@ def autograd_loss_and_gradient(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement autograd_loss_and_gradient for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====

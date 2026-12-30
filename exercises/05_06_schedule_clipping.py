@@ -97,7 +97,6 @@ def scheduled_clip(parameters: list[torch.Tensor], step: int, warmup: int, total
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement scheduled_clip for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 

@@ -141,7 +141,6 @@ def train_tensor(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement train_tensor for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====

@@ -103,7 +103,6 @@ def clean_deduplicate(documents: list[dict], min_characters: int = 1) -> list[di
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement clean_deduplicate for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

@@ -127,7 +127,6 @@ def train_batches(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement train_batches for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED SETUP AND CHECK DRIVER: DO NOT EDIT =====

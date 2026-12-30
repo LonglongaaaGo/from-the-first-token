@@ -114,7 +114,6 @@ def generate_cached(model: nn.Module, prompt: list[int], budget: int, eos_id: in
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement generate_cached for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

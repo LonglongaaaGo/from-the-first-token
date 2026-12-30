@@ -116,7 +116,6 @@ def generate_token_ids(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement generate_token_ids for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED SETUP AND CHECK DRIVER: DO NOT EDIT =====
 def _load_module(filename, module_name):

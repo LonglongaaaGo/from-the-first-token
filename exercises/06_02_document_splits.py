@@ -110,7 +110,6 @@ def split_documents(documents: list[dict], validation_fraction: float, seed: str
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement split_documents for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====

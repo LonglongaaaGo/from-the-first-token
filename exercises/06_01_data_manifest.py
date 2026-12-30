@@ -101,7 +101,6 @@ def data_manifest(documents: list[dict], source_id: str, license_id: str) -> dic
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement data_manifest for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

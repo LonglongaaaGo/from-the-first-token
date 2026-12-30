@@ -37,7 +37,6 @@ def clipped_policy_loss(new_logp: torch.Tensor, old_logp: torch.Tensor, advantag
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement clipped_policy_loss for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

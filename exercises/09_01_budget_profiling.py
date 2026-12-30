@@ -37,7 +37,6 @@ def training_budget(parameters: int, tokens: int, seconds: float, parameter_byte
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement training_budget for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

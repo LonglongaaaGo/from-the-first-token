@@ -43,8 +43,8 @@ WHY JOIN BEFORE DECODING?
     may end in the middle of those bytes. Its own contents need not be valid
     UTF-8, even when the complete sequence is valid.
     Example: the three bytes of "你" are [228, 189, 160].
-        first chunk:  bytes([228, 189])  -- incomplete by itself
-        second chunk: bytes([160])       -- invalid by itself
+        first chunk:  bytes([228])       -- incomplete by itself
+        second chunk: bytes([189, 160])  -- invalid by itself
         joined bytes: bytes([228, 189, 160]) -- decodes to "你"
     Look up bytes inside the loop; decode the joined bytes after the loop.
     Also, bytes([257, 97, 99]) cannot work: one raw byte must be in 0..255.
@@ -103,7 +103,6 @@ def decode_bpe(token_ids: list[int], vocab: dict[int, bytes]) -> str:
     # Checkpoint: the worked example returns "ababac"; empty input returns "".
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement decode_bpe for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE =====
 
 

@@ -104,7 +104,6 @@ def cached_attention(q: torch.Tensor, k: torch.Tensor, values: torch.Tensor, cac
     #          markers and original driver. No loop/optimizer/backward is needed.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement cached_attention for this exercise")
-    # ===== END LEARNER CODE =====
 
     # ===== END LEARNER CODE =====
 

@@ -109,7 +109,6 @@ def checkpoint_state(model: nn.Module, optimizer: torch.optim.Optimizer, step: i
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement checkpoint_state for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====

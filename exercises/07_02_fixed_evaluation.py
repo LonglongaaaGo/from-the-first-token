@@ -142,7 +142,6 @@ def evaluate_fixed(model: nn.Module, batches: list[tuple[torch.Tensor, torch.Ten
     #          imports and supplied run_checks. No backward/step/new setup.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement evaluate_fixed for this exercise")
-    # ===== END LEARNER CODE =====
 
     # ===== END LEARNER CODE =====
 

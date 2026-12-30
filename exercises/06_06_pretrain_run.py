@@ -134,7 +134,6 @@ def pretrain(model: nn.Module, x: torch.Tensor, y: torch.Tensor, mask: torch.Ten
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement pretrain for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

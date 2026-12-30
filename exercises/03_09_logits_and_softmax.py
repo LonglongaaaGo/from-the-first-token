@@ -102,7 +102,6 @@ def compute_logits(
     # Four spaces. Do not call .item(), .detach(), or torch.no_grad().
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement compute_logits for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE A =====
 
 
@@ -133,7 +132,6 @@ def softmax_probabilities(logits: torch.Tensor) -> torch.Tensor:
     # All statements use four spaces. No loop, backward, or update here.
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement softmax_probabilities for this exercise")
-    # ===== END LEARNER CODE =====
     # ===== END LEARNER CODE: STAGE B =====
 
 

@@ -57,7 +57,6 @@ def prefix_mean(embedding_table: torch.Tensor, input_ids: torch.Tensor) -> torch
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement prefix_mean for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

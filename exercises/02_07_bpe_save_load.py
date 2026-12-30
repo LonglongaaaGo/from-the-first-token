@@ -68,8 +68,15 @@ def pack_tokenizer(merges: dict[tuple[int, int], int], vocab: dict[int, bytes]) 
     Preserve IDs, byte contents, every entry, and dictionary iteration order.
     Assume a valid matching rule set and vocabulary from our trainer.
     """
-    # ===== START LEARNER CODE =====
     # PROVIDED START: this is the complete outer shape of our saved format.
+    payload = {
+        "format": FORMAT_NAME,
+        "version": FORMAT_VERSION,
+        "merges": [],
+        "vocab": [],
+    }
+
+    # ===== START LEARNER CODE =====
     # STEP 1: Collect one record for every learned rule in out_merges.
     # "for item in merges.items():" visits a key/value pair as one tuple.
     # For the first rule, item == ((97, 98), 256).
@@ -93,13 +100,12 @@ def pack_tokenizer(merges: dict[tuple[int, int], int], vocab: dict[int, bytes]) 
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement pack_tokenizer for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE: STAGE A =====
 
 
 def unpack_tokenizer(payload: dict) -> tuple[dict[tuple[int, int], int], dict[int, bytes]]:
     """Return (merges, vocab) from a valid payload, leaving payload unchanged.
 
-    Stage A passed its review. payload uses the format shown above.
+    payload uses the format shown above.
     The file reader checks the format/version before calling this function.
     Create new dictionaries, retaining the saved IDs and original byte values.
     """
@@ -125,7 +131,6 @@ def unpack_tokenizer(payload: dict) -> tuple[dict[tuple[int, int], int], dict[in
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement unpack_tokenizer for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE: STAGE B =====
 
 
 # PROVIDED FILE HELPERS: your current task is data conversion, not file I/O.

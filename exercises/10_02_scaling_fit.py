@@ -37,7 +37,6 @@ def fit_scaling(compute: list[float], losses: list[float], floor: float = 0.) ->
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement fit_scaling for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

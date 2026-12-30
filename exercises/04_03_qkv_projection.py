@@ -44,7 +44,6 @@ def project_qkv(x: torch.Tensor, wq: torch.Tensor, wk: torch.Tensor, wv: torch.T
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement project_qkv for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====

@@ -38,7 +38,7 @@ Start with `hello`. Its UTF-8 bytes are `[104, 101, 108, 108, 111]`. Our first t
 
 Shift the sequence by one position to make a training example. The input is `hell` and the target is `ello`. The first input position sees `h` and predicts `e`. The second may use the prefix `he` to predict `l`. This rule of using only the prefix through the current position is what makes the model **causal**.
 
-Each input ID selects a vector. The model uses those vectors to score the possible next tokens, and softmax turns the scores into probabilities. Training uses the probability of the known next token to calculate a loss. The loss tells us how well the model predicted the target, and its gradients tell us how to change the parameters. When generating text, we choose a token from the model's output, append it, and predict again.
+Each input ID selects a vector. The model uses those vectors to score the possible next tokens, and softmax turns the scores into probabilities. Training uses the probability of the known next token to calculate a loss. The loss tells us how well the model predicted the target, and its gradients tell us how the loss responds to each parameter. The simplest update moves the parameters against the gradient to reduce the loss. When generating text, we choose a token from the model's output, append it, and predict again.
 
 ## What you will build
 
@@ -239,7 +239,7 @@ A newly encountered character does not need a new byte value. If it has a valid 
 
 #### What are `b"a"`, byte IDs, and embedding vectors?
 
-`"a"` is a Python `str`; `b"a"` is a `bytes` object containing the single value 97. `list(b"a")` produces `[97]`, and `bytes([97])` reconstructs that byte object. The leading `b` is Python syntax and is not an extra byte in the contents. For a non-ASCII string named `text`, `text.encode("utf-8")` produces its byte representation.
+`"a"` is a Python `str`; `b"a"` is a `bytes` object containing the single value 97. `list(b"a")` produces `[97]`, and `bytes([97])` reconstructs that byte object. The leading `b` is Python syntax and is not an extra byte in the contents. For a string named `text`, `text.encode("utf-8")` produces its byte representation, whether or not it contains non-ASCII characters.
 
 In this first tokenizer, the byte value itself is the token ID. Later BPE IDs label byte sequences through a vocabulary. Embedding vectors are a separate model representation: the ID selects a row of floating-point values. Joining bytes does not create an embedding vector, and an embedding dimension is a count of components, not a numeric range from 0 to 256.
 
@@ -251,7 +251,7 @@ Generated IDs can also map to invalid byte patterns; merely generating more IDs 
 
 #### Does training predict five tokens at once, or one next token?
 
-At each training position, the model uses the tokens it is allowed to see to predict the next token. A length-five input window provides five such predictions. A causal model can compute all their probability distributions in one training pass because the input tokens are known. Generating five unknown future tokens requires a different process.
+At each training position, the model uses the tokens it is allowed to see to predict the next token. The five tokens of `"hello"` gave a length-four input window and four predictions; a length-five input window needs six consecutive tokens and provides five. A causal model can compute all their probability distributions in one training pass because the input tokens are known. Generating five unknown future tokens requires a different process.
 
 Generation normally selects one next token, adds it to the sequence, and predicts again. `make_example` prepares shifted labels; the causal model and loss will be implemented later. A `PASS encode` line confirms that the supplied cases behaved as expected; it does not show that a language model has been trained or that every concept has been independently mastered.
 
@@ -259,7 +259,7 @@ Chapter 02 builds on this byte vocabulary with byte-pair encoding (BPE). We will
 
 ### References
 
-- [Python string encoding](https://docs.python.org/3.9/library/stdtypes.html#str.encode) and [byte decoding](https://docs.python.org/3.9/library/stdtypes.html#bytes.decode): API behavior for this exercise.
+- [Python string encoding](https://docs.python.org/3.11/library/stdtypes.html#str.encode) and [byte decoding](https://docs.python.org/3.11/library/stdtypes.html#bytes.decode): API behavior for this exercise.
 - [minbpe](https://github.com/karpathy/minbpe): a compact reference for the next lesson. Try implementing your own first, then compare the designs.
 
 - [Python Unicode HOWTO](https://docs.python.org/3/howto/unicode.html): code points, encodings, and byte representations.
@@ -492,12 +492,12 @@ Work through the example before editing 02_03_bpe_train.py. The numbered steps b
 | `merges` | `dict[tuple[int, int], int]` | Each learned pair and its new token ID. |
 | `next_id` | `int` | Next ID to allocate, starting at 256. |
 | `pair_counts` | Pair-to-count dictionary | Adjacent-pair counts for the current `ids`. |
-| `max_account` | `int` | Local variable for the maximum current pair count. |
+| `max_account` | `int` | Example variable name for the maximum current pair count; you may choose another name. |
 | `candidates` | List of two-ID tuples | Highest-count pairs before numeric tie-breaking. |
 | `best_pair` | Two-ID tuple | Pair selected by the exercise's tie rule. |
 | Returned value | Three-object tuple | `(ids, merges, vocab)` in that order. |
 
-Start with all 256 byte entries, including byte values absent from this particular text. Their IDs are `0` through `255`. The initializer is provided:
+Start with all 256 byte entries, including byte values absent from this particular text. Their IDs are `0` through `255`. At the start of your function, encode `text` into byte `ids`, create an empty `merges`, set `next_id = 256`, and build this base vocabulary:
 
 ```python
 vocab = {idx: bytes([idx]) for idx in range(256)}
@@ -554,7 +554,7 @@ Repeat while the actual vocabulary contains fewer than `vocab_size` entries:
 
 Return `(ids, merges, vocab)` after the loop. A limit of 256 allows no new entries. An empty or one-token sequence has no adjacent pair, so it may stop below the requested limit. This exercise allows frequency-one pairs to be merged.
 
-The implementation rejects limits below 256 and imports your previous helpers. Its `max_account` variable stores the maximum current pair count. This frequency-based choice is specific to training; the encoding selector in Lesson 02.04 compares learned rule IDs instead.
+The implementation rejects limits below 256 and imports your previous helpers. The worked steps use the name `max_account` for the maximum current pair count. This frequency-based choice is specific to training; the encoding selector in Lesson 02.04 compares learned rule IDs instead.
 
 ### Deterministic tie rule
 
@@ -598,7 +598,7 @@ Our trainer permits frequency-one merges. It stops when the vocabulary budget is
 
 First retain the pairs with the largest count. Then choose the numerically smallest tuple among those candidates. Tuple comparison examines the first ID, then the second if the first IDs match. This is different from choosing whichever dictionary entry appears first.
 
-For counts `{(98, 99): 4, (97, 99): 4}`, both pairs have the highest count. Choose `(97, 99)` by numeric tuple order. The method `pair_counts.items()` yields `(pair, count)` entries, so a loop can collect the pairs with the maximum count. The variable `max_account` stores that count. Use that exact name when following the code.
+For counts `{(98, 99): 4, (97, 99): 4}`, both pairs have the highest count. Choose `(97, 99)` by numeric tuple order. The method `pair_counts.items()` yields `(pair, count)` entries, so a loop can collect the pairs with the maximum count. The example variable `max_account` stores that count; you may choose another name.
 
 Remember the state transitions rather than memorizing a whole program: count the current sequence, choose a pair, record a new ID and its bytes, replace, then count the changed sequence again. Practice a small trace and reconstruct one step without AI completion.
 
@@ -630,7 +630,7 @@ select_merge_pair(pair_counts, merges)
 | `check_selection` | Supplied checks: pass dictionaries to the exercise function and check its result. |
 | The main guard | Run the supplied checks when the file is executed. |
 
-There is no `max_count` argument in this exercise. `train_bpe` in the previous exercise uses its `max_account` variable for frequency-based selection. Here the choice depends on `merges[pair]`. This helper returns a pair; the next lesson's `encode_bpe(text, merges)` returns the complete encoded sequence.
+There is no `max_count` argument in this exercise. `train_bpe` in the previous exercise uses a maximum count, called `max_account` in the example, for frequency-based selection. Here the choice depends on `merges[pair]`. This helper returns a pair; the next lesson's `encode_bpe(text, merges)` returns the complete encoded sequence.
 
 ### Inputs and returned value
 
@@ -693,7 +693,7 @@ If `pair_counts` is `{(97, 99): 2}` with the same `merges`, the candidate list i
 
 ### Numbered implementation review
 
-Review the completed `select_merge_pair(pair_counts, merges)`:
+Implement `select_merge_pair(pair_counts, merges)` in these steps:
 
 1. Start `candidates` as an empty list. Visit each current pair using a `for` loop. Keep only pairs for which `pair in merges` is true, and append each eligible pair. In the worked example, the result is `[(97, 98), (98, 99)]`. An `if` runs its indented block only when its condition is true; dictionary membership checks keys.
 2. Test `not candidates`. An empty list makes this condition true. Return `None` in that case, leaving the function before selection. A nonempty list proceeds to the next step.
@@ -910,7 +910,7 @@ Implement the region in `decode_bpe` inside `exercises/02_06_bpe_decode.py`:
 2. After the loop, join `chunks` into `raw_bytes`. The bytes method `separator.join(parts)` combines byte chunks. Use an empty byte separator so the original text receives no extra spaces or punctuation.
 3. Decode the complete `raw_bytes` with UTF-8 and `errors="strict"`, and return the resulting string. Keep this operation and the return outside the loop.
 
-The numbered comments explain list creation, loop indentation, dictionary lookup, `append`, byte joining, and `.decode`, including expected intermediate values. The implementation follows these steps; the placeholder has been removed.
+The numbered comments explain list creation, loop indentation, dictionary lookup, `append`, byte joining, and `.decode`, including expected intermediate values. Write these steps in the learner region and remove the placeholder `raise` line.
 
 For empty input, the loop performs no iterations, the empty list joins to `b""`, and decoding returns `""`. No separate empty-input branch is required.
 
@@ -1013,7 +1013,7 @@ Train on `"ababab"` with budget 258. Start with the provided payload containing 
 
 Collect the record lists before assigning them to the provided payload:
 
-1. Visit `merges.items()` with the name `item`. `item[0]` is the child pair and `item[1]` is its learned replacement ID. `item[0][0]` and `item[0][1]` supply the two child IDs. Append the three-integer record to `out_merges`.
+1. Create two empty lists, `out_merges` and `out_vocab`. Visit `merges.items()` with the name `item`. `item[0]` is the child pair and `item[1]` is its learned replacement ID. `item[0][0]` and `item[0][1]` supply the two child IDs. Append the three-integer record to `out_merges`.
 2. Visit `vocab.items()` with names `token_id` and `token_bytes`. Convert the contents to integer byte values, build a two-item record containing the ID and that nested list, and append it to `out_vocab`.
 3. After both loops, assign the collected lists to `payload["merges"]` and `payload["vocab"]`, then return `payload`.
 
@@ -1059,12 +1059,12 @@ Start with empty `merges` and `vocab` dictionaries. Use the payload from the sta
 
 ### Review stage B's implementation
 
-Review the stage B learner region in `unpack_tokenizer`:
+Implement the stage B learner region in `unpack_tokenizer`:
 
 1. Create empty dictionaries named `merges` and `vocab`. `{}` creates a dictionary.
 2. Loop directly over the records in `payload["merges"]`; this value is a list. The implementation names each record `item` and unpacks it into `a`, `b`, and `c`. These represent the left ID, right ID, and saved replacement ID. Use the tuple `(a, b)` as the key and `c` as its value. Keep this assignment inside the first loop.
 3. Loop over `payload["vocab"]`. Unpack each two-item `item` into `token_id` and `byte_list`. Convert the byte values with `bytes(byte_list)` and associate those bytes with the original `token_id`. Keep this assignment inside the second loop. Do not decode partial token contents into text.
-4. After both loops, return the two dictionaries in the order `(merges, vocab)`. A comma-separated return produces a tuple. The stage B placeholder has been removed.
+4. After both loops, return the two dictionaries in the order `(merges, vocab)`. A comma-separated return produces a tuple. Remove the stage B placeholder `raise` line once your code is in place.
 
 Restore every ID exactly as saved. Rebuild each child pair as a tuple because a list cannot be a dictionary key. Convert the saved byte values back to `bytes`. This restores the original contents without changing or allocating IDs.
 
@@ -1189,7 +1189,7 @@ Tokenizer vocabulary size and embedding-table row count must agree. A vocabulary
 
 ### Exercise: retrieve rows in sequence order
 
-Review the completed function:
+Implement this function:
 
 ```python
 lookup_embeddings(token_ids, embedding_table)

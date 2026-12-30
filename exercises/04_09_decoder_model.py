@@ -101,7 +101,6 @@ class TinyDecoder(nn.Module):
         # TODO: implement the contract using the worked example and numbered hints.
         raise NotImplementedError("Implement TinyDecoder.forward for this exercise")
         # ===== END LEARNER CODE =====
-        # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

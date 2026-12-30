@@ -153,7 +153,6 @@ def next_token_train_step(
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement next_token_train_step for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 
 # ===== SUPPLIED SETUP AND CHECK DRIVER: DO NOT EDIT =====

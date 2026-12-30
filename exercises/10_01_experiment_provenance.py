@@ -37,7 +37,6 @@ def experiment_record(code_commit: str, data_id: str, tokenizer_id: str, config:
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement experiment_record for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():

@@ -68,7 +68,6 @@ def pre_norm_ffn(x: torch.Tensor, norm: nn.Module, up: nn.Module, down: nn.Modul
     # TODO: implement the contract using the worked example and numbered hints.
     raise NotImplementedError("Implement pre_norm_ffn for this exercise")
     # ===== END LEARNER CODE =====
-    # ===== END LEARNER CODE =====
 
 # ===== SUPPLIED CHECK DRIVER: DO NOT EDIT =====
 def run_checks():
