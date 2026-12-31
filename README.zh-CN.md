@@ -1,6 +1,6 @@
 # 从第一个 Token 开始
 
-**[在线阅读](https://longlongaaago.github.io/book/from-the-first-token/?lang=zh#read-online)**
+**[在线阅读](https://longlongaaago.github.io/book/from-the-first-token/?lang=zh#read-online)** · [在 Leanpub 支持本书（英文版）](https://leanpub.com/from-the-first-token)
 
 [![GitHub Stars](https://img.shields.io/github/stars/LonglongaaaGo/from-the-first-token?style=social)](https://github.com/LonglongaaaGo/from-the-first-token/stargazers)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=LonglongaaaGo.from-the-first-token)](https://github.com/LonglongaaaGo/from-the-first-token)
@@ -41,6 +41,10 @@ python examples/train_bigram.py --check
 完整包检查通过时输出 `status: PASS`。76个练习核心函数仍为作业 TODO；完整示例的实现另行提供。该示例使用一个字符的上下文；数据来源、生成方法和固定划分见[数据说明](examples/data/README.md)。
 
 完整性检查适用于刚下载的文件；填写作业后，请使用对应练习的检查程序。
+
+## 支持本书
+
+本书可以免费在线阅读，也可以在这里免费下载。如果它对你有帮助，愿意支持后续更新，可以在 [Leanpub](https://leanpub.com/from-the-first-token) 获取英文版，价格由你决定。
 
 ## 反馈与勘误
 

@@ -1,6 +1,6 @@
 # From the First Token
 
-**[Read online](https://longlongaaago.github.io/book/from-the-first-token/?lang=en#read-online)**
+**[Read online](https://longlongaaago.github.io/book/from-the-first-token/?lang=en#read-online)** · [Support the book on Leanpub](https://leanpub.com/from-the-first-token)
 
 [![GitHub Stars](https://img.shields.io/github/stars/LonglongaaaGo/from-the-first-token?style=social)](https://github.com/LonglongaaaGo/from-the-first-token/stargazers)
 
@@ -40,6 +40,10 @@ python examples/train_bigram.py --check
 The package check prints `status: PASS` on success. The 76 assigned functions remain TODOs; the complete example supplies its own implementation. This example uses one character of context. See [the data guide](examples/data/README.md) for its source, generator and fixed split.
 
 The integrity check applies to the files as downloaded. After implementing an exercise, use that exercise's supplied check driver.
+
+## Support the book
+
+The book is free to read online and to download here. If it helps you and you would like to support further work on it, the English edition is also available on [Leanpub](https://leanpub.com/from-the-first-token), where you choose the price.
 
 ## Questions and corrections
 
